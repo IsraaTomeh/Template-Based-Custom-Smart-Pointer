@@ -9,9 +9,7 @@ private:
     void release();
 
 public:
-    // Constructor
     explicit SmartPointer(T* p);
-    // Destructor
     ~SmartPointer();
 
     // Copy Constructor

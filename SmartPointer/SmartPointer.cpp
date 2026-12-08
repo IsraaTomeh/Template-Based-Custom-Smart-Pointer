@@ -2,7 +2,6 @@
 #define SMARTPOINTER_CPP
 #include "SmartPointer.h"
 
-// Constructor
 template <typename T>
 SmartPointer<T>::SmartPointer(T* p)
                : ptr(p), refCount(p ? new int(1) : nullptr) {}
@@ -22,6 +21,7 @@ void SmartPointer<T>::release() {
         delete ptr;
         delete refCount;
     }
+
     ptr = nullptr;
     refCount = nullptr;
 }
@@ -31,6 +31,7 @@ template <typename T>
 SmartPointer<T>& SmartPointer<T>::operator=(const SmartPointer<T>& other) {
     if(this != &other){
         release();
+        
         ptr = other.ptr;
         refCount = other.refCount;
         if (refCount) {
@@ -39,9 +40,8 @@ SmartPointer<T>& SmartPointer<T>::operator=(const SmartPointer<T>& other) {
     }
 
     return *this;
-    }
+}
 
-// Destructor
 template <typename T>
 SmartPointer<T>::~SmartPointer() {
     release();
